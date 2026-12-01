@@ -1,0 +1,74 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-loading { overflow: hidden; }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+::selection { background: var(--accent); color: var(--white); }
+
+.container { width: var(--container); margin-inline: auto; }
+
+.section { padding: 140px 0; }
+
+.section__top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 20px 40px;
+  margin-bottom: 60px;
+}
+
+.section__top .label { grid-column: 1 / -1; }
+
+.label {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label b { color: var(--accent); font-weight: 600; margin-right: 8px; }
+.label--light { color: rgba(251, 250, 247, 0.6); }
+
+.heading {
+  font-size: clamp(44px, 6.4vw, 104px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.heading em { letter-spacing: -0.02em; color: var(--accent); }
+
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.fade.is-in { opacity: 1; transform: none; }
+
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word > span { display: inline-block; transform: translateY(105%); transition: transform 1s var(--ease-out); }
+.is-in .word > span { transform: none; }
+
+.hp { position: absolute; left: -9999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .fade { opacity: 1; transform: none; }
+}
