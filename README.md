@@ -1,50 +1,73 @@
 # Kamesh M — Portfolio
 
-Static site: HTML, CSS and vanilla JavaScript. No build step.
+React (JavaScript) + CSS, built with Vite.
+
+## Run locally
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173
+
+## Build
+
+```
+npm run build
+```
+
+The finished site goes into `dist/`.
 
 ## Structure
 
 ```
-index.html
-css/
-  variables.css    colours, fonts, sizes
-  base.css         reset, typography, section layout
-  components.css   loader, cursor, nav, buttons, ticker, phone
-  sections.css     hero, about, work, case study, journey, skills, contact, modal
-  responsive.css   tablet and mobile
-js/
-  utils.js         shared helpers (KM namespace)
-  data.js          project details for the pop-up
-  loader.js        loading counter
-  cursor.js        custom cursor
-  hero.js          headline reveal, phone app carousel, clock
-  reveal.js        nav, scroll reveals, counters, ticker
-  work.js          work filters and project pop-up
-  journey.js       journey slideshow
-  skills.js        skill presets
-  inside.js        Dac-Diag case study scroll
-  contact.js       email copy, Netlify form
-  main.js          starts everything
-assets/
-  img/             project images (mockups)
-  Kamesh_M_Resume.pdf
-netlify.toml
+index.html              page shell (fonts, meta, hidden Netlify form)
+public/assets/          project images and Kamesh_M_Resume.pdf
+src/
+  main.jsx              entry: loads the CSS and mounts the app
+  App.jsx               page layout, in section order
+  data.js               projects, work cards, journey, skills, ticker words
+  styles/
+    variables.css       colours, fonts, sizes
+    base.css            reset, typography, section layout
+    components.css      loader, cursor, nav, buttons, ticker, phone
+    sections.css        hero, about, work, case study, journey, skills, contact, modal
+    responsive.css      tablet and mobile
+  components/
+    Loader.jsx          loading counter
+    Cursor.jsx          custom cursor
+    Toast.jsx           small pop-up messages
+    Nav.jsx             header, active link, mobile menu
+    Hero.jsx            headline reveal, phone app carousel, clock, ticker
+    About.jsx           about text and counters
+    Work.jsx            work filters and project pop-up
+    Inside.jsx          Dac-Diag case study scroll
+    Journey.jsx         journey slideshow
+    Skills.jsx          skill presets
+    Contact.jsx         email copy, Netlify form
+    Footer.jsx
+    Reveal.jsx          fade-in on scroll
+    CountUp.jsx         number counters
+  hooks/useInView.js    "is this on screen yet?"
+  lib/                  shared helpers (animation loop, word splitting, toast)
+netlify.toml            build settings for Netlify
 ```
-
-## Run locally
-
-Open `index.html` in a browser, or run `npx serve .`
 
 ## Deploy to Netlify
 
-1. Netlify → Add new project → Deploy manually → drag this folder in.
-2. Forms → Enable form detection, then deploy again.
-3. Project configuration → Notifications → Form submission notifications → Add email notification
-   → m.kamesh0504@gmail.com.
+Netlify reads `netlify.toml`: build command `npm run build`, publish folder `dist`.
+
+- Connected to GitHub: every push deploys automatically.
+- Manual deploy: run `npm run build`, then drag the `dist` folder into Netlify.
+
+Forms: the contact form is detected through the hidden copy in `index.html`.
+Turn on form detection and the email notification to m.kamesh0504@gmail.com in Netlify if not done already.
 
 ## Update content
 
-- Text: `index.html`
-- Colours and fonts: `css/variables.css`
-- Project images: replace the files in `assets/img/` with real screenshots (same file names, 3:2 ratio).
-- Résumé: replace `assets/Kamesh_M_Resume.pdf`.
+- Text for projects, journey and skills: `src/data.js`
+- Other text: the matching file in `src/components/`
+- Colours and fonts: `src/styles/variables.css`
+- Images: replace the files in `public/assets/img/` (same file names)
+- Résumé: replace `public/assets/Kamesh_M_Resume.pdf`
